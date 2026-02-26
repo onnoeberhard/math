@@ -1,0 +1,38 @@
+\documentclass{standalone}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usepackage{xcolor}
+
+\pgfplotsset{compat=newest}
+\definecolor{C0}{HTML}{0C5DA5}
+\definecolor{C1}{HTML}{00B945}
+\definecolor{C2}{HTML}{FF9500}
+\definecolor{C3}{HTML}{FF2C00}
+\definecolor{C4}{HTML}{845B97}
+\definecolor{C5}{HTML}{474747}
+\definecolor{C6}{HTML}{9e9e9e}
+\pgfplotscreateplotcyclelist{science}{
+  C0\\C1\\C2\\C3\\C4\\C5\\C6\\
+}
+\begin{document}
+\begin{tikzpicture}
+  \begin{axis}[
+    axis lines=middle,
+    xlabel={$\theta$},
+    ylabel={$F_N(\theta)$},
+    xtick={-pi, -2*pi/3, -pi/3, 0, pi/3, 2*pi/3, pi},
+    xticklabels={$-\pi$, $-\frac{2\pi}{3}$, $-\frac{\pi}{3}$, $0$, $\frac{\pi}{3}$, $\frac{2\pi}{3}$, $\pi$},
+    domain=-pi:pi,
+    samples=500,
+    enlargelimits=0.1,
+    no markers,
+    cycle list name=science,
+    legend pos=north west
+]
+\foreach \N in {1, 2, 5, 10, 20}{
+  \addplot {1/(\N + 1) * (sin(((\N + 1) * x / 2) r) / sin((x / 2) r))^2};
+  \addlegendentryexpanded{$N = \N$}
+}
+\end{axis}
+\end{tikzpicture}
+\end{document}
